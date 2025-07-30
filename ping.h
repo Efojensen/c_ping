@@ -7,9 +7,11 @@
 #include <errno.h>
 #include "birchutils.h"
 
-typedef unsigned char int8;
-typedef unsigned short int int16;
-typedef unsigned int int32;
+#define packed __attribute__((packed))
+
+typedef unsigned char int8; //0 - 255 | 1 byte
+typedef unsigned short int int16; //0 - 65,535 | 2 bytes
+typedef unsigned int int32; //0 - 4 million sth | 4 bytes
 typedef unsigned long long int int64;
 
 #define $1 (int8 *)
@@ -19,15 +21,30 @@ typedef unsigned long long int int64;
 #define $c (char *)
 #define $i (int)
 
-typedef struct s_icmp {
+typedef enum {
+    unassigned,
+    echo,
+    echoreply
+} type;
+
+struct s_rawicmp {
     int8 type;
     int8 code;
     int16 checksum;
     int8 data[];
-} icmp;
+} packed;
 
-icmp *mkicmp(int8, int8, int8 *, int16);
+struct s_icmp{
+    type kind;
+    int16 size;
+    int8 *data;
+} packed;
+
+typedef struct s_icmp icmp;
 
 int main(int, char**);
 
 void copy(int8 *, int8 *, int16);
+int8 *evalicmp(icmp*);
+icmp *mkicmp(type, const int8 *, int16);
+void showicmp(icmp *);
