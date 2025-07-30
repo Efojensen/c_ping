@@ -17,7 +17,7 @@ typedef unsigned long long int int64;
 #define $4 (int32)
 #define $8 (int64)
 #define $c (char *)
-#define $1 (int)
+#define $i (int)
 
 typedef struct s_icmp {
     int8 type;
@@ -29,3 +29,5 @@ typedef struct s_icmp {
 icmp *mkicmp(int8, int8, int8 *, int16);
 
 int main(int, char**);
+
+void copy(int8 *, int8 *, int16);

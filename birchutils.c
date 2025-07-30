@@ -13,7 +13,7 @@ void copy(int8 *dst, int8 *src, int16 size) {
 }
 
 int16 nstoh(int16 srcport) {
-    int16 dstport;  
+    int16 dstport;
     int8 a, b;
 
     a = ((srcport & 0xff00) >> 8);
