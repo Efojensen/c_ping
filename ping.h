@@ -19,4 +19,13 @@ typedef unsigned long long int int64;
 #define $c (char *)
 #define $1 (int)
 
+typedef struct s_icmp {
+    int8 type;
+    int8 code;
+    int16 checksum;
+    int8 data[];
+} icmp;
+
+icmp *mkicmp(int8, int8, int8 *, int16);
+
 int main(int, char**);
